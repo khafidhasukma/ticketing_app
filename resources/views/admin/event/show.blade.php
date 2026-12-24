@@ -129,12 +129,12 @@
                             <tr>
                                 <th>{{ $index + 1 }}</th>
                                 <td>{{ $ticket->tipe }}</td>
-                                <td>{{ $ticket->harga }}</td>
+                                <td>{{ number_format($ticket->harga, 0, ',', '.') }}</td>
                                 <td>{{ $ticket->stok }}</td>
                                 <td>
                                     <button class="btn btn-sm btn-primary mr-2" onclick="openEditModal(this)"
                                         data-id="{{ $ticket->id }}" data-tipe="{{ $ticket->tipe }}"
-                                        data-harga="{{ $ticket->harga }}"
+                                        data-harga="{{ (int) $ticket->harga }}"
                                         data-stok="{{ $ticket->stok }}">Edit</button>
                                     <button class="btn btn-sm bg-red-500 text-white" onclick="openDeleteModal(this)"
                                         data-id="{{ $ticket->id }}">Hapus</button>
